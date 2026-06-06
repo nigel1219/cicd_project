@@ -20,6 +20,7 @@ def calc(op: str, a: float, b: float) -> dict:
         "subtract": calculator.subtract,
         "multiply": calculator.multiply,
         "divide": calculator.divide,
+        "power": calculator.power,
     }
     if op not in ops:
         raise HTTPException(status_code=404, detail=f"未知的運算：{op}")
