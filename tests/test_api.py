@@ -17,8 +17,14 @@ def test_calc_add():
     assert resp.json()["result"] == 5
 
 
-def test_calc_unknown_op():
+def test_calc_power():
     resp = client.get("/calc/power", params={"a": 2, "b": 3})
+    assert resp.status_code == 200
+    assert resp.json()["result"] == 8
+
+
+def test_calc_unknown_op():
+    resp = client.get("/calc/modulo", params={"a": 2, "b": 3})
     assert resp.status_code == 404
 
 

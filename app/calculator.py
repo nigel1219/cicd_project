@@ -17,3 +17,7 @@ def divide(a: float, b: float) -> float:
     if b == 0:
         raise ValueError("除數不能為 0")
     return a / b
+
+
+def power(a: float, b: float) -> float:
+    return a**b
