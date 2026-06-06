@@ -1,0 +1,44 @@
+name: CI
+
+# 觸發時機：push 到 main、以及任何對 main 發的 PR
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    # build matrix：同一份程式在多個 Python 版本上各跑一次
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      # 1. 把程式碼抓到 runner 上
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # 2. 安裝指定版本的 Python，並開啟 pip 快取
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      # 3. 安裝開發相依（含測試與 lint 工具）
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      # 4. 風格檢查：發現問題就讓這一步失敗
+      - name: Lint (ruff)
+        run: |
+          ruff check .
+          ruff format --check .
+
+      # 5. 跑測試 + 覆蓋率
+      - name: Run tests
+        run: pytest

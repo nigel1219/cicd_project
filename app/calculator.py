@@ -1,0 +1,19 @@
+"""純邏輯模組 — 方便寫單元測試，與 web 框架解耦。"""
+
+
+def add(a: float, b: float) -> float:
+    return a + b
+
+
+def subtract(a: float, b: float) -> float:
+    return a - b
+
+
+def multiply(a: float, b: float) -> float:
+    return a * b
+
+
+def divide(a: float, b: float) -> float:
+    if b == 0:
+        raise ValueError("除數不能為 0")
+    return a / b
